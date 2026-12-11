@@ -1225,8 +1225,8 @@ int main(int argc, char **argv)
 
         num_iters = atoi(argv[6]);
 
-        ue_cb_ctx.perf_cli_ctx.rtts = (uint64_t *)malloc(sizeof(uint64_t) * num_iters);
-        ue_cb_ctx.perf_cli_ctx.arrival_times = (uint64_t *)malloc(sizeof(uint64_t) * num_iters);
+        //ue_cb_ctx.perf_cli_ctx.rtts = (uint64_t *)malloc(sizeof(uint64_t) * num_iters);
+        //ue_cb_ctx.perf_cli_ctx.arrival_times = (uint64_t *)malloc(sizeof(uint64_t) * num_iters);
 
         ue_cb_ctx.gobackn_enabled = atoi(argv[7]);
 
@@ -1237,7 +1237,7 @@ int main(int argc, char **argv)
 	request_rate = atoi(getenv("RL_REQUEST_RATE"));
     }
     if (request_rate == 0){
-        printf("Request rate is 0 or the env variable wasn't retrieved\n");
+        DEBUG_PRINT("Request rate is 0 or the env variable wasn't retrieved\n");
         request_rate = 5000000;
     }
 
@@ -1248,7 +1248,7 @@ int main(int argc, char **argv)
 
     init_curl_client();
 
-    ue_cb_ctx.perf_cli_ctx.log_struct = malloc(sizeof(mpeval_log_entry_t) * num_iters);
+    //ue_cb_ctx.perf_cli_ctx.log_struct = malloc(sizeof(mpeval_log_entry_t) * num_iters);
 
     usleep(1000000);  // ensure that the ATSSS connection is established
 
@@ -1284,7 +1284,7 @@ int main(int argc, char **argv)
 
         // TODO: Adjust for Selective-Repeat:
         // if (seq_num < num_iters && (seq_num < ue_cb_ctx.send_base[connection_id] + 3 || ue_cb_ctx.gobackn_enabled != 1)) {
-        if (seq_num < num_iters && (seq_num < ue_cb_ctx.send_base[ue_cb_ctx.connection_id] + 3 || ue_cb_ctx.gobackn_enabled != 1)) {
+        if ((num_iters == 0 || seq_num < num_iters) && (seq_num < ue_cb_ctx.send_base[ue_cb_ctx.connection_id] + 3 || ue_cb_ctx.gobackn_enabled != 1)) {
             // Performance Client
             ue_cb_ctx.perf_cli_ctx.pkg_for_send.seq_num = seq_num;
             //ue_cb_ctx.perf_cli_ctx.pkg_for_send.timestamp_client = picoquic_current_time();
@@ -1298,7 +1298,7 @@ int main(int argc, char **argv)
 
             ssize_t fifo_read_size = 0;
 
-            if (fd >= 0 & !max_stream_count_limit_reached) {
+            if (fd >= 0 && !max_stream_count_limit_reached) {
                 fifo_read_size = read(fd, ue_cb_ctx.perf_cli_ctx.pkg_for_send.payload + 45, read_size);
                 if (fifo_read_size == 0) {
                     // Writer closed. Drop fd so we try to reopen next iteration.
@@ -1647,7 +1647,7 @@ int main(int argc, char **argv)
     free(ue_cb_ctx.perf_cli_ctx.rtts);
     free(ue_cb_ctx.perf_cli_ctx.arrival_times);
 
-    free(ue_cb_ctx.perf_cli_ctx.log_struct);
+    //free(ue_cb_ctx.perf_cli_ctx.log_struct);
 
     DEBUG_PRINT("DEMO01: EXIT...\n");
 
