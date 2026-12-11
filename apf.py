@@ -31,7 +31,10 @@ from urllib.parse import urlparse
 from fastapi import FastAPI, HTTPException, Path, status
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl, conint
 
+from dotenv import load_dotenv
+import os
 
+load_dotenv()
 # -----------------------------------------------------------------------------
 # App
 # -----------------------------------------------------------------------------

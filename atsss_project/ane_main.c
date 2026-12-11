@@ -729,7 +729,7 @@ int main(int argc, char **argv)
             }
         }
 
-        usleep(10000);
+        usleep(100);
         if(upf_state.shutdown){
                 break;
             }

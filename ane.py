@@ -15,6 +15,9 @@ except ImportError:  # fix for Python < 3.11
 
 import locker
 
+from dotenv import load_dotenv
+import os
+load_dotenv()
 # -----------------------------------------------------------------------------
 # Env / Config
 # -----------------------------------------------------------------------------
