@@ -24,7 +24,7 @@ endmacro()
 
 ####################################################################################
 
-set(picoquic_VERSION "${PACKAGE_PREFIX_DIR}/0.0.0-afed140f")
+set(picoquic_VERSION "${PACKAGE_PREFIX_DIR}/0.0.0-c9645b1")
 set(picoquic_LIBRARIES "${PACKAGE_PREFIX_DIR}/lib/libpicoquic-core.a")
 set(picoquic_INCLUDE_DIR "${PACKAGE_PREFIX_DIR}/include")
 

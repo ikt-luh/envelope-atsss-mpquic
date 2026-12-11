@@ -30,8 +30,8 @@
 #endif
 
 #define MAX_SAMPLES 30
-#define MAX_PKGS_IN_FLIGHT 300  // how many packets can be in flight at the same time (sent but not acked)
-#define MAX_ACTIVE_STREAMS 3 // how many active PicoQUIC streams can be open at the same time - crash and inacurate measurements if too high
+#define MAX_PKGS_IN_FLIGHT 600  // how many packets can be in flight at the same time (sent but not acked)
+#define MAX_ACTIVE_STREAMS 32 // how many active PicoQUIC streams can be open at the same time - crash and inacurate measurements if too high
 
 /* global variables */
 static int g_path_available[MAX_PATHS] = {0};
@@ -1298,7 +1298,7 @@ int main(int argc, char **argv)
 
             ssize_t fifo_read_size = 0;
 
-            if (fd >= 0) {
+            if (fd >= 0 & !max_stream_count_limit_reached) {
                 fifo_read_size = read(fd, ue_cb_ctx.perf_cli_ctx.pkg_for_send.payload + 45, read_size);
                 if (fifo_read_size == 0) {
                     // Writer closed. Drop fd so we try to reopen next iteration.
