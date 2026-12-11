@@ -1112,6 +1112,8 @@ int picoquic_packet_loop(picoquic_quic_t* quic,
     param.socket_buffer_size = socket_buffer_size;
     param.do_not_use_gso = do_not_use_gso;
 
+    param.src_if = 150;
+
     return picoquic_packet_loop_v2(quic, &param, loop_callback, loop_callback_ctx);
 }
 
